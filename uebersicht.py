@@ -11,6 +11,7 @@ FACH = {  # Kürzel: (Name, akzent, akzent-dunkel, tint, linie, markierung)
     "en":   ("Englisch",           "#2C5A8C", "#133260", "#ECF5F7", "#C8E3E8", "#61AFBC"),
     "es":   ("Spanisch",           "#316C7C", "#2F5F76", "#FEF8E6", "#FCEBB7", "#F7CC4C"),
     "powi": ("Politik-Wirtschaft", "#535E72", "#3B4455", "#F1F5F0", "#DCE7DA", "#7D928B"),
+    "ch":   ("Chemie",             "#5B3F8C", "#3B2763", "#F4F0FA", "#DDD3EC", "#8CC9B3"),
 }
 NEU_TAGE = 14
 

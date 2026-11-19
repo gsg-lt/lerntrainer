@@ -29,6 +29,12 @@ for jg in "$VAULT"/*/(Vokabeltrainer|Lerntrainer)/Jg\ *(/); do
     mkdir -p "$ziel" && cp "$f" "$ziel/" && n+=1
   done
 done
+# Privatunterricht: Chemie-Trainer aus 04 Miscellaneous/P<nn>/Chemie*/Lerntrainer/<jg>_CH_….html -> originale/ch<jg>
+for f in "${VAULT:h}/04 Miscellaneous"/P[0-9][0-9]/Chemie*/Lerntrainer/*.html(.); do
+  if (( ${AUSN[(Ie)${f:t}]} )); then x+=1; continue; fi
+  ziel="originale/ch${${f:t}%%_*}"
+  mkdir -p "$ziel" && cp "$f" "$ziel/" && n+=1
+done
 echo "Aus dem Vault geholt: $n Trainer ($x per ausnahmen.txt übersprungen)"
 (( n > 0 )) || { echo "Keine Trainer gefunden."; fertig 1; }
 python3 uebersicht.py || { echo "Fehler beim Erzeugen der Übersichtsseiten."; fertig 1; }
